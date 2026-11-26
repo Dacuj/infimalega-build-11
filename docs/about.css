@@ -69,57 +69,6 @@
   margin-block-start: 1.1rem;
 }
 
-.manifesto-sheet {
-  padding: clamp(1rem, 5cqw, 2.5rem);
-  font-size: clamp(.875rem, 2.2cqw, 1.15rem);
-  line-height: 1.4;
-}
-
-.manifesto-sheet h1 {
-  width: fit-content;
-  margin-block-end: 1.65em;
-  padding-inline: .18em;
-  background: #00ff00;
-  color: #000;
-  font-size: clamp(1.3rem, 5.4cqw, 2.6rem);
-  line-height: 1;
-}
-
-.manifesto-sheet p {
-  max-inline-size: 63ch;
-  margin-block-end: 2.2em;
-  overflow-wrap: anywhere;
-}
-
-.manifesto-sheet p:nth-of-type(1) { max-inline-size: 48ch; }
-
-.manifesto-sheet p:nth-of-type(2) {
-  max-inline-size: min(87%, 50ch);
-  margin-inline-start: auto;
-  text-indent: 2ch;
-}
-
-.manifesto-sheet p:nth-of-type(3) {
-  max-inline-size: min(95%, 57ch);
-  margin-inline-start: min(3cqw, 1rem);
-  margin-block-end: 3.1em;
-}
-
-.manifesto-sheet p:nth-of-type(4) {
-  max-inline-size: min(91%, 59ch);
-  margin-inline-start: auto;
-  text-indent: 3ch;
-}
-
-.manifesto-sheet p:nth-of-type(5) { max-inline-size: min(96%, 54ch); }
-
-.manifesto-sheet p:last-child {
-  max-inline-size: min(89%, 38ch);
-  margin-inline-start: auto;
-  margin-block: 3em 0;
-  font-size: 1.08em;
-}
-
 @media (max-width: 60rem) {
   .about-page {
     background: repeating-linear-gradient(to bottom,

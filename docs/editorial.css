@@ -37,6 +37,12 @@
   overflow-wrap: anywhere;
 }
 
+.editorial-title,
+.editorial-back,
+.editorial-next,
+#lookbook-title,
+.editorial-archive-link { text-transform: lowercase; }
+
 .editorial-year {
   margin-top: .65rem;
   color: var(--muted);
@@ -111,16 +117,13 @@
 .editorial-grid--ending > a:nth-child(4):last-child { grid-column: span 6; }
 
 .editorial-copy {
-  padding: .85rem clamp(.6rem, 5vw, 4rem) .95rem clamp(.6rem, 20vw, 18rem);
-  border-block-end: 1px solid var(--editorial-rule);
+  margin-top: clamp(1rem, 2vw, 1.6rem);
   color: var(--muted);
   font-size: clamp(.875rem, 1.4vw, 1rem);
   line-height: 1.45;
 }
 
-.editorial-copy p { max-width: 62ch; }
 .editorial-copy > p + p { margin-top: .65em; }
-.editorial-copy--end { padding-inline-start: clamp(.6rem, 5vw, 4rem); }
 
 .editorial .collection-film {
   width: 100%;
@@ -154,6 +157,7 @@
 .lookbook-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-items: start;
   gap: clamp(1rem, 2.2vw, 1.9rem) clamp(.4rem, 1.4vw, 1rem);
 }
 
@@ -215,7 +219,7 @@
   text-align: center;
 }
 
-.editorial-archive-callout a {
+.editorial-archive-link {
   display: inline-block;
   max-width: 100%;
   min-height: 2.75rem;
@@ -224,6 +228,33 @@
   text-decoration-thickness: 1px;
   text-underline-offset: .15em;
 }
+
+.editorial-archive-pieces {
+  display: flex;
+  justify-content: center;
+  gap: clamp(.5rem, 1.6vw, 1.1rem);
+  margin: clamp(.7rem, 1.75vw, 1.2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  font: .68rem/1.25 "IBM Plex Mono", monospace;
+  letter-spacing: normal;
+}
+
+.editorial-archive-pieces li { width: clamp(4.25rem, 14vw, 6.5rem); }
+
+.editorial-archive-pieces a {
+  display: grid;
+  gap: .35rem;
+  overflow-wrap: anywhere;
+}
+
+.editorial-archive-pieces img {
+  aspect-ratio: 4 / 5;
+  object-fit: contain;
+  background: #fff;
+}
+
+.editorial-archive-pieces a:is(:hover, :focus-visible) span { text-decoration: underline; }
 
 .editorial-footer {
   display: flex;
@@ -333,7 +364,6 @@
     justify-self: end;
   }
 
-  .editorial-copy { padding-inline-start: .85rem; }
   .lookbook-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 

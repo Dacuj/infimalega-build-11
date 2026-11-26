@@ -1,8 +1,9 @@
 @font-face {
-  font-family: "Indice";
-  src: local("Helvetica Neue Condensed Bold"), local("HelveticaNeue-CondensedBold"),
-       url("type/archivo-narrow-bold.woff2") format("woff2");
+  font-family: "TT Ricks";
+  src: url("type/tt-ricks-medium.woff2") format("woff2");
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
   font-display: swap;
 }
+
+:root { --display-type: "TT Ricks", Georgia, serif; }

@@ -8,22 +8,21 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "docs"
 CATALOG = json.loads((ROOT / "catalog.json").read_text())
 EDITORIAL = json.loads((ROOT / "editorial.json").read_text())
-SERIES = {entry["id"]: entry for entry in CATALOG["series"]}
 PRODUCTS = CATALOG["products"]
+PRODUCTS_BY_ID = {record["id"]: record for record in PRODUCTS}
 CUTOUT_MANIFEST = ROOT / "shop_cutouts.json"
 CUTOUTS = json.loads(CUTOUT_MANIFEST.read_text()) if CUTOUT_MANIFEST.is_file() else {}
 INSTAGRAM = "https://www.instagram.com/infimalega/"
 EMAIL = "mailto:infimalega@gmail.com"
-SHOP_STYLES = ("portfolio.css", "shop-archive.css?v=half-gallery")
+SHOP_STYLES = ("portfolio.css", "shop-archive.css?v=uniform-previews")
 ABOUT_STYLES = ("portfolio.css?v=mobile-balance", "about.css?v=green-terminal")
-EDITORIAL_STYLES = ("portfolio.css?v=plain", "editorial.css?v=film-sound-2")
+EDITORIAL_STYLES = ("portfolio.css?v=plain", "editorial.css?v=collection-pieces")
 MENU = [
     ("Collections", "index.html#collezioni", "collections"),
     ("Archive", "shop.html", "shop"),
     ("About", "about.html", "about"),
     ("Contact", "contatti.html", "contatti"),
 ]
-COVERS = {"street-study": 3, "amore-tossico": 9, "insecto": 7}
 COLLECTION_TITLES = {
     "amore-tossico": "AMORE TOSSICO",
     "street-study": "/Street Study",
@@ -53,7 +52,7 @@ def inner_header(current=None):
 def document(name, title, class_name, content, *, styles=("site.css",), script=None, defer_script=True, favicon=None, theme_color="#000000"):
     page_title = "Infimalega" if title == "Infimalega" else title + " · Infimalega"
     icon = f'<link rel="icon" type="image/png" href="{favicon}">\n' if favicon else ""
-    css = "\n".join(f'<link rel="stylesheet" href="{source}">' for source in (*styles, "display-type.css", "inner-nav.css?v=page-wipe"))
+    css = "\n".join(f'<link rel="stylesheet" href="{source}">' for source in (*styles, "display-type.css?v=tt-ricks", "inner-nav.css?v=lowercase"))
     js = f'<script src="{script}"{" defer" if defer_script else ""}></script>' if script else ""
     (OUTPUT / name).write_text(f"""<!doctype html>
 <html lang="en">
@@ -94,10 +93,19 @@ def shop_frames(record):
     return [shop_photo(frame) for frame in (record.get("statusPhotos") or [{"src": record["src"]}])]
 
 
+def shop_preview(record, view, original):
+    src = f'media/shop-previews/{record["id"].lower()}-{view}.webp'
+    return src if (OUTPUT / src).is_file() else original
+
+
+def shop_cover(record):
+    return shop_preview(record, "front", shop_photo({"src": record["src"]})["src"])
+
+
 panels = []
 for entry in EDITORIAL:
     slug = entry["id"]
-    src = SERIES[slug]["photos"][COVERS[slug]]["src"] if slug in COVERS else entry["opening"][0]["src"]
+    src = entry["opening"][0]["src"] if entry.get("opening") else entry["lookbook"][0]["photos"][0]
     href = slug + ".html"
     name = escape(entry["title"])
     panels.append(f"""<figure>
@@ -116,8 +124,22 @@ document("serie.html", "Collections", "series", f"""
 
 
 EDITORIAL_BACK = '<a class="editorial-back" href="index.html#collezioni"><span aria-hidden="true">←</span> Collections</a>'
-EDITORIAL_ARCHIVE = """<div class="editorial-archive-callout">
-    <a href="shop.html">View the archive</a>
+def editorial_archive(product_ids=()):
+    pieces = []
+    for code in product_ids:
+        record = PRODUCTS_BY_ID[code]
+        cover = escape(shop_cover(record))
+        name = escape(record["name"])
+        pieces.append(f"""      <li><a href="{product_href(record)}">
+        <img src="{cover}" alt="" width="640" height="800" loading="lazy" decoding="async">
+        <span>{name}</span>
+      </a></li>""")
+    previews = ""
+    if pieces:
+        previews = '\n    <ul class="editorial-archive-pieces" aria-label="Pieces from this collection">\n'
+        previews += "\n".join(pieces) + "\n    </ul>"
+    return f"""<div class="editorial-archive-callout">
+    <a class="editorial-archive-link" href="shop.html">View the archive</a>{previews}
   </div>"""
 
 document("about.html", "About", "about-document", f"""
@@ -195,7 +217,7 @@ def editorial_grid(kind, frames):
         alt = escape(frame["alt"])
         width, height = int(frame["width"]), int(frame["height"])
         loading = "eager" if kind in ("opening", "runway") and index == 0 else "lazy"
-        anchor = ' id="look-6"' if Path(frame["src"]).name == "amore-02.webp" else ""
+        anchor = f' id="{escape(frame["anchor"])}"' if frame.get("anchor") else ""
         photos.append(f"""    <a href="{src}" data-photo{anchor}>
       <img draggable="false" src="{src}" alt="{alt}" width="{width}" height="{height}" loading="{loading}" decoding="async">
     </a>""")
@@ -235,15 +257,16 @@ def editorial_lookbook(looks):
   </section>"""
 
 
-def editorial_copy(entry, position):
-    paragraphs = entry.get("copy", {}).get(position)
-    class_name = "editorial-copy editorial-copy--end" if position == "end" else "editorial-copy"
-    if not paragraphs:
-        placeholder = EDITORIAL_PLACEHOLDERS[position]
-        return f'<p class="{class_name}" lang="la">{placeholder}</p>'
-
-    content = "\n".join(f"    <p>{escape(paragraph)}</p>" for paragraph in paragraphs)
-    return f'<div class="{class_name}" lang="en">\n{content}\n  </div>'
+def editorial_copy(entry):
+    lines = []
+    copy = entry.get("copy", {})
+    for position, placeholder in EDITORIAL_PLACEHOLDERS.items():
+        if copy.get(position):
+            paragraph = escape(" ".join(copy[position]))
+            lines.append(f"      <p>{paragraph}</p>")
+        else:
+            lines.append(f'      <p lang="la">{placeholder}</p>')
+    return '\n    <div class="editorial-copy">\n' + "\n".join(lines) + "\n    </div>"
 
 
 def editorial_page(entry, next_entry, runway_href):
@@ -280,6 +303,12 @@ def editorial_page(entry, next_entry, runway_href):
         next_href = escape(next_entry["id"]) + ".html"
         next_link = f'\n  <a class="editorial-next" href="{next_href}">{next_title} <span aria-hidden="true">→</span></a>'
 
+    grids = "\n  ".join(
+        editorial_grid(kind, entry[kind])
+        for kind in ("opening", "sequence", "ending") if entry.get(kind)
+    )
+    gallery = f'\n  <div role="group" data-gallery aria-label="{title}">\n  {grids}\n  </div>' if grids else ""
+
     nav = inner_header()
     opening = f"\n  {opening_film}\n{nav}" if opening_film else ""
     return f"""
@@ -287,16 +316,9 @@ def editorial_page(entry, next_entry, runway_href):
 <main class="editorial editorial--{slug}" aria-label="{title}">{opening}
   <div class="editorial-heading">
     <div class="editorial-nav">{EDITORIAL_BACK}{lookbook_link}</div>
-    <h1 id="editorial-title" class="editorial-title">{heading}</h1>{year}
-  </div>
-  <div role="group" data-gallery aria-label="{title}">
-  {editorial_grid("opening", entry["opening"])}
-  {editorial_copy(entry, "intro")}
-  {editorial_grid("sequence", entry["sequence"])}
-  {editorial_copy(entry, "end")}
-  {editorial_grid("ending", entry["ending"])}{runway}
-  </div>{lookbook}
-  {EDITORIAL_ARCHIVE}
+    <h1 id="editorial-title" class="editorial-title">{heading}</h1>{year}{editorial_copy(entry)}
+  </div>{gallery}{runway}{lookbook}
+  {editorial_archive(entry.get("featuredProducts", []))}
 </main>
 <footer class="editorial-footer">
   {EDITORIAL_BACK}{next_link}
@@ -318,7 +340,7 @@ def runway_page(entry):
   <div data-gallery aria-label="{title}, runway show">
     {editorial_grid("runway", entry["runway"])}
   </div>
-  {EDITORIAL_ARCHIVE}
+  {editorial_archive()}
 </main>
 <footer class="editorial-footer">
   <a class="editorial-back" href="{collection_href}"><span aria-hidden="true">←</span> {title}</a>
@@ -349,28 +371,36 @@ for index, entry in enumerate(EDITORIAL):
         )
 
 
-manifesto = "\n".join(
-    "      <p>" + "<br>\n".join(escape(line) for line in paragraph.splitlines()) + "</p>"
-    for paragraph in (ROOT / "manifesto.txt").read_text(encoding="utf-8").strip().split("\n\n")
+manifesto_paragraphs = (
+    (ROOT / "manifesto.txt").read_text(encoding="utf-8").strip().split("\n\n")
 )
-document(
-    "manifesto.html",
-    "Manifesto",
-    "about-document",
-    f"""
-{inner_header()}
-<main class="about-page">
-  <section class="about-frame" tabindex="0" lang="it" aria-labelledby="manifesto-title">
-    <div class="manifesto-sheet">
-      <h1 id="manifesto-title">MANIFESTO</h1>
-{manifesto}
-    </div>
-  </section>
-</main>""",
-    styles=ABOUT_STYLES,
-    favicon="media/portfolio/croce.png",
-    theme_color="#007100",
-)
+manifesto_pages = ["manifesto.html"] + [
+    f"manifesto-{part:02}.html" for part in range(2, len(manifesto_paragraphs) + 1)
+]
+for part, (name, paragraph, destination) in enumerate(
+    zip(manifesto_pages, manifesto_paragraphs, manifesto_pages[1:] + ["about.html"]),
+    start=1,
+):
+    (OUTPUT / name).write_text(f"""<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<title>Manifesto</title>
+<link rel="stylesheet" href="manifesto.css?v=neon">
+</head>
+<body>
+<main class="manifesto" data-part="{part}" aria-label="Manifesto, parte {part} di {len(manifesto_pages)}">
+  <p>{escape(paragraph)}</p>
+  <form action="{destination}" method="get" lang="en">
+    <button type="submit">ACCEPT</button>
+  </form>
+</main>
+</body>
+</html>
+""", encoding="utf-8")
 
 document("da-vicino.html", "Close Up", "close-page", """
 <a class="site-mark" href="index.html#film" aria-label="Infimalega, back to the homepage">
@@ -433,17 +463,17 @@ def shop_card(record):
     year = escape(str(record["year"]))
     status = record["status"]
     status_text = escape(status)
-    cover = shop_photo({"src": record["src"]})
+    cover = shop_cover(record)
     frames = shop_frames(record)
     alternate = ""
     if len(frames) > 1:
-        alternate_src = escape(frames[1]["src"])
+        alternate_src = escape(shop_preview(record, "back", frames[1]["src"]))
         alternate = f'\n      <img class="shop-card-alternate" draggable="false" src="{alternate_src}" alt="" loading="lazy" decoding="async">'
     photo_class = " shop-card-photo--swap" if alternate else ""
     return f"""<article class="shop-card" id="{code.lower()}">
   <a class="shop-card-preview" href="{href}" aria-label="View {name}">
     <figure class="shop-card-photo{photo_class}">
-      <img class="shop-card-cover" draggable="false" src="{escape(cover["src"])}" alt="" loading="lazy" decoding="async">{alternate}
+      <img class="shop-card-cover" draggable="false" src="{escape(cover)}" alt="" loading="lazy" decoding="async">{alternate}
     </figure>
   </a>
   <div class="shop-card-info">

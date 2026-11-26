@@ -2,10 +2,11 @@
   color-scheme: dark;
   background: black;
   color: white;
-  font: 700 16px/1 "Indice", "Arial Narrow", Helvetica, sans-serif;
+  font: 500 16px/1 var(--display-type);
   --edge: 40px;
   --small-type: 40px;
   --nav-type: 170px;
+  --menu-mark-size: min(clamp(32px, 4vw, 52px), 8dvh);
   --ease: cubic-bezier(.65,.05,.35,1);
 }
 * { box-sizing: border-box; }
@@ -26,13 +27,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   background: #000;
   isolation: isolate;
 }
-.edge-action, .menu-label {
-  text-transform: uppercase;
-}
-.wordmark img {
+.menu-mark img {
   display: block;
-  height: min(var(--small-type), 7dvh);
-  width: auto;
+  width: var(--menu-mark-size);
+  height: auto;
   filter: invert(1);
 }
 .edge-action {
@@ -44,6 +42,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   line-height: 1;
   letter-spacing: .025em;
 }
+.edge-action, .menu-label, .collection-index, .simple-menu { text-transform: lowercase; }
 .film {
   z-index: 1;
   background: #000;
@@ -209,7 +208,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   height: 100%;
   width: 100%;
   text-align: center;
-  font-size: min(var(--nav-type), 16.8dvh, 16.8vw);
+  font-size: min(var(--nav-type), 15.5dvh, 13.2vw);
   line-height: .98;
   letter-spacing: -.012em;
 }
@@ -231,8 +230,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   text-decoration-thickness: .05em;
   text-underline-offset: .09em;
 }
-.menu-screen:not(.touch-navigation) .menu-mark:focus-visible img {
-  border-bottom: 2px solid #000;
+.menu-screen:not(.touch-navigation) .menu-mark:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
 }
 .menu-line:focus-within { overflow: visible; }
 .menu-screen.arriving { --menu-delay: .5s; }
@@ -252,7 +252,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .menu-screen.is-collections .index-item .menu-label { transform: translateY(105%); opacity: 0; }
 .collection-names {
   position: absolute;
-  inset: calc(max(var(--edge), env(safe-area-inset-top)) + var(--small-type) + 12px) 0
+  inset: calc(max(var(--edge), env(safe-area-inset-top)) + var(--menu-mark-size) + 12px) 0
          calc(max(var(--edge), env(safe-area-inset-bottom)) + 54px);
   display: flex;
   flex-direction: column;
@@ -271,13 +271,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .collection-index h2 {
   margin: 0 0 clamp(16px, 3.6dvh, 36px);
   color: #bdbdbd;
-  font: 700 clamp(15px, 1.6vw, 21px)/1.2 "Indice", "Arial Narrow", sans-serif;
-  letter-spacing: .13em;
-  text-transform: uppercase;
+  font: 500 clamp(15px, 1.6vw, 21px)/1.2 var(--display-type);
 }
 .collection-names ul {
   list-style: none;
-  font-size: clamp(30px, min(12vw, 10.5dvh), 102px);
+  font-size: clamp(26px, min(9.65vw, 9.1dvh), 96px);
   line-height: 1.08;
   letter-spacing: -.018em;
 }

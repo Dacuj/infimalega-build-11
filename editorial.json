@@ -7,78 +7,14 @@
       "width": 1450,
       "height": 1080
     },
-    "opening": [
-      {
-        "src": "media/portfolio/cuvee-01.webp",
-        "alt": "Figure in a cap with red sleeves",
-        "width": 1350,
-        "height": 1800
-      },
-      {
-        "src": "media/portfolio/cuvee-02.webp",
-        "alt": "Back of the garment with a graphic print",
-        "width": 1020,
-        "height": 1360
-      },
-      {
-        "src": "media/portfolio/cuvee-03.webp",
-        "alt": "Multicoloured print on a figure with an obscured face",
-        "width": 1020,
-        "height": 1360
-      }
-    ],
-    "sequence": [
-      {
-        "src": "media/editorial/cuvee-04.webp",
-        "alt": "Portrait of a blond figure in a black shirt with a red 83",
-        "width": 1600,
-        "height": 1067
-      },
-      {
-        "src": "media/editorial/cuvee-05.webp",
-        "alt": "Figure standing with legs apart in a black number 83 shirt",
-        "width": 960,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/cuvee-08.webp",
-        "alt": "Portrait with dark glasses and a beige striped shirt",
-        "width": 1080,
-        "height": 1440
-      }
-    ],
-    "ending": [
-      {
-        "src": "media/editorial/cuvee-09.webp",
-        "alt": "Frontal portrait with a tilted black cap and red lettering on the shirt",
-        "width": 1080,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/cuvee-10.webp",
-        "alt": "Back of the black shirt with red and grey lettering across the shoulders",
-        "width": 1080,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/cuvee-11.webp",
-        "alt": "Back of a black garment with a portrait printed in the centre",
-        "width": 960,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/cuvee-12.webp",
-        "alt": "Figure with head bowed, wearing red sleeves and a printed shirt",
-        "width": 1080,
-        "height": 1440
-      }
-    ],
+    "opening": [],
+    "sequence": [],
+    "ending": [],
     "lookbook": [
       {
         "description": "Number 83 shirt",
         "photos": [
           "media/editorial/cuvee-05.webp",
-          "media/editorial/cuvee-04.webp",
           "media/lookbook/cuvee-5757.webp"
         ]
       },
@@ -86,7 +22,6 @@
         "description": "Black graphic shirt with red cuffs",
         "photos": [
           "media/lookbook/cuvee-5859.webp",
-          "media/portfolio/cuvee-02.webp",
           "media/lookbook/cuvee-5869.webp"
         ]
       },
@@ -94,7 +29,6 @@
         "description": "Black DSQUSEL shirt and blue cuffs",
         "photos": [
           "media/editorial/cuvee-10.webp",
-          "media/editorial/cuvee-09.webp",
           "media/lookbook/cuvee-5890.webp"
         ]
       },
@@ -102,7 +36,6 @@
         "description": "90’s Baby shirt with a back print",
         "photos": [
           "media/lookbook/cuvee-5924.webp",
-          "media/editorial/cuvee-11.webp",
           "media/lookbook/cuvee-5941.webp"
         ]
       },
@@ -110,7 +43,6 @@
         "description": "Cap and top with red and black graphics",
         "photos": [
           "media/portfolio/cuvee-01.webp",
-          "media/editorial/cuvee-12.webp",
           "media/lookbook/cuvee-5956.webp"
         ]
       },
@@ -118,8 +50,14 @@
         "description": "Covered face and multicoloured graphic shirt",
         "photos": [
           "media/lookbook/cuvee-5977.webp",
-          "media/lookbook/cuvee-5985.webp",
           "media/portfolio/cuvee-03.webp"
+        ]
+      },
+      {
+        "description": "Yellow striped longsleeve",
+        "photos": [
+          "media/lookbook/cuvee-yellow-striped-front.webp",
+          "media/editorial/cuvee-08.webp"
         ]
       }
     ],
@@ -130,7 +68,12 @@
       "end": [
         "Front and back views show how prints, sleeves and panels come together in each piece."
       ]
-    }
+    },
+    "featuredProducts": [
+      "INF-129",
+      "INF-125",
+      "INF-121"
+    ]
   },
   {
     "id": "ammassimiliano",
@@ -138,117 +81,112 @@
     "year": 2026,
     "opening": [
       {
-        "src": "media/ammassimiliano/pica-9.webp",
-        "alt": "Pica, photo 9",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-01.webp",
+        "alt": "Pica, photo 3",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/brando-7.webp",
-        "alt": "Brando, photo 7",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-02.webp",
+        "alt": "Brando",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/sis-2.webp",
-        "alt": "Sis, photo 2",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-03.webp",
+        "alt": "Ars, photo 5",
+        "width": 1536,
+        "height": 1920
       }
     ],
     "sequence": [
       {
-        "src": "media/ammassimiliano/rubina-2.webp",
-        "alt": "Rubina, photo 2",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-04.webp",
+        "alt": "Antonio, photo 3",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/antonio-2.webp",
-        "alt": "Antonio, photo 2",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-05.webp",
+        "alt": "Ars, photo 7",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/ars-3.webp",
-        "alt": "Ars, photo 3",
-        "width": 1600,
-        "height": 2000
-      }
-    ],
-    "ending": [
-      {
-        "src": "media/ammassimiliano/brando.webp",
-        "alt": "Brando",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-06.webp",
+        "alt": "Rubina, photo 6",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/rubina-10.webp",
-        "alt": "Rubina, photo 10",
-        "width": 1600,
-        "height": 2000
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-07.webp",
+        "alt": "Sis, photo 6",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/ammassimiliano/ars-8.webp",
-        "alt": "Ars, photo 8",
-        "width": 1600,
-        "height": 2000
-      },
-      {
-        "src": "media/ammassimiliano/sis-8.webp",
+        "src": "media/collections/ammassimiliano/ammassimiliano-above-08.webp",
         "alt": "Sis, photo 8",
-        "width": 1600,
-        "height": 2000
+        "width": 1536,
+        "height": 1920
       }
     ],
+    "ending": [],
     "lookbook": [
       {
         "description": "Pica",
         "photos": [
-          "media/ammassimiliano/pica-8.webp",
-          "media/ammassimiliano/pica-5.webp",
-          "media/ammassimiliano/pica.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-pica-6.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-pica-2.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-02.webp"
         ]
       },
       {
         "description": "Brando",
         "photos": [
-          "media/ammassimiliano/brando-8.webp",
-          "media/ammassimiliano/brando-6.webp",
-          "media/ammassimiliano/brando-3.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-05.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-06.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-04.webp"
         ]
       },
       {
         "description": "Ars",
         "photos": [
-          "media/ammassimiliano/ars-9.webp",
-          "media/ammassimiliano/ars.webp",
-          "media/ammassimiliano/ars-7.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-ars.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-08.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-09.webp"
         ]
       },
       {
         "description": "Rubina",
         "photos": [
-          "media/ammassimiliano/rubina-4.webp",
-          "media/ammassimiliano/rubina-7.webp",
-          "media/ammassimiliano/rubina-5.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-10.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-11.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-12.webp"
         ]
       },
       {
         "description": "Antonio",
         "photos": [
-          "media/ammassimiliano/antonio.webp",
-          "media/ammassimiliano/antonio-3.webp",
-          "media/ammassimiliano/antonio-6.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-15.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-14.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-13.webp"
         ]
       },
       {
         "description": "Sis",
         "photos": [
-          "media/ammassimiliano/sis-9.webp",
-          "media/ammassimiliano/sis-7.webp",
-          "media/ammassimiliano/sis-5.webp"
+          "media/collections/ammassimiliano/ammassimiliano-look-16.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-17.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-18.webp"
+        ]
+      },
+      {
+        "description": "Rosy",
+        "photos": [
+          "media/collections/ammassimiliano/ammassimiliano-look-19.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-21.webp",
+          "media/collections/ammassimiliano/ammassimiliano-look-20.webp"
         ]
       }
     ],
@@ -256,7 +194,12 @@
       "asset": "media/ammassimiliano/che-cose-infimalega-original",
       "width": 960,
       "height": 720
-    }
+    },
+    "featuredProducts": [
+      "INF-107",
+      "INF-158",
+      "INF-057"
+    ]
   },
   {
     "id": "street-study",
@@ -272,137 +215,104 @@
     },
     "opening": [
       {
-        "src": "media/portfolio/street-01.webp",
+        "src": "media/collections/street-study/street-study-above-01.webp",
         "alt": "Black-and-white group portrait on a staircase",
-        "width": 1800,
-        "height": 1200
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/portfolio/street-02.webp",
-        "alt": "Close-up with bright eye makeup",
-        "width": 1088,
-        "height": 1360
+        "src": "media/collections/street-study/street-study-above-02.webp",
+        "alt": "Figure in light blue posing in front of hanging laundry",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/portfolio/street-03.webp",
-        "alt": "Full-length look against a red backdrop",
-        "width": 1088,
-        "height": 1360
+        "src": "media/collections/street-study/street-study-above-03.webp",
+        "alt": "Close-up of denim headwear and a red graphic shirt",
+        "width": 1536,
+        "height": 1920
       }
     ],
     "sequence": [
       {
-        "src": "media/editorial/street-04.webp",
-        "alt": "Two figures side by side in black and white against a graffitied wall",
-        "width": 1152,
-        "height": 1440
+        "src": "media/collections/street-study/street-study-above-04.webp",
+        "alt": "Detail of a grey jacket with chains",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/street-study-01.webp",
-        "alt": "Figure in a grey jacket with keys pinned to it in front of hanging sheets",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/street-study/street-study-above-05.webp",
+        "alt": "Detail of a red-sleeved shirt with a photo print",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/street-study-03.webp",
-        "alt": "Frontal close-up with smudged red lipstick",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/street-study/street-study-above-06.webp",
+        "alt": "Detail of a floral jacket over a tartan skirt",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/street-study-02.webp",
-        "alt": "Detail of keys and chains pinned to a grey jacket",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/street-study/street-study-above-07.webp",
+        "alt": "Red stockings, striped shoes and a white bag",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/street-study-16.webp",
-        "alt": "Figure in light blue with striped socks among the hanging laundry",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/street-study/street-study-above-08.webp",
+        "alt": "Black-and-white portrait of two figures against a graffitied wall",
+        "width": 1536,
+        "height": 1920
       }
     ],
-    "ending": [
-      {
-        "src": "media/street-study-15.webp",
-        "alt": "Portrait with dark makeup and white bands crossed over the chest",
-        "width": 1200,
-        "height": 1499
-      },
-      {
-        "src": "media/street-study-07.webp",
-        "alt": "Figure in a camouflage jacket and plaid skirt in front of a sheet",
-        "width": 1200,
-        "height": 1500
-      },
-      {
-        "src": "media/street-study-09.webp",
-        "alt": "Close-up with a white hood and green eye makeup",
-        "width": 1200,
-        "height": 1500
-      },
-      {
-        "src": "media/editorial/street-12.webp",
-        "alt": "Detail of the red-sleeved Family Is Family shirt",
-        "width": 1152,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/street-13.webp",
-        "alt": "Red stockings, striped shoes and a white bag beside a plaid skirt",
-        "width": 1152,
-        "height": 1440
-      }
-    ],
+    "ending": [],
     "lookbook": [
       {
         "description": "Grey jacket with keys",
         "photos": [
-          "media/street-study-01.webp",
-          "media/street-study-02.webp",
-          "media/street-study-03.webp"
+          "media/collections/street-study/street-study-look-01.webp",
+          "media/collections/street-study/street-study-look-02.webp"
         ]
       },
       {
         "description": "Tartan skirt and red stockings",
         "photos": [
-          "media/street-study-04.webp",
-          "media/street-study-05.webp",
-          "media/street-study-06.webp"
+          "media/collections/street-study/street-study-look-03.webp",
+          "media/collections/street-study/street-study-look-04.webp"
         ]
       },
       {
         "description": "Camouflage jacket and grey hood",
         "photos": [
-          "media/street-study-07.webp",
-          "media/street-study-08.webp",
-          "media/street-study-09.webp"
+          "media/collections/street-study/street-study-look-05.webp",
+          "media/collections/street-study/street-study-look-06.webp"
         ]
       },
       {
         "description": "Red sleeves and denim headwear",
         "photos": [
-          "media/street-study-10.webp",
-          "media/street-study-11.webp",
-          "media/street-study-12.webp"
+          "media/collections/street-study/street-study-look-07.webp",
+          "media/collections/street-study/street-study-look-08.webp"
         ]
       },
       {
         "description": "White panels and red shoes",
         "photos": [
-          "media/street-study-13.webp",
-          "media/street-study-14.webp",
-          "media/street-study-15.webp"
+          "media/collections/street-study/street-study-look-09.webp",
+          "media/collections/street-study/street-study-look-10.webp"
         ]
       },
       {
         "description": "Light blue shirt and dark boots",
         "photos": [
-          "media/street-study-16.webp",
-          "media/street-study-17.webp",
-          "media/street-study-18.webp"
+          "media/collections/street-study/street-study-look-11.webp",
+          "media/collections/street-study/street-study-look-12.webp"
         ]
       }
+    ],
+    "featuredProducts": [
+      "INF-157",
+      "INF-099"
     ]
   },
   {
@@ -421,160 +331,238 @@
     },
     "opening": [
       {
-        "src": "media/portfolio/amore-01.webp",
+        "src": "media/collections/amore-tossico/amore-tossico-above-01.webp",
         "alt": "The Amore Tossico group between red curtains",
-        "width": 1440,
-        "height": 1800
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/portfolio/amore-02.webp",
+        "src": "media/collections/amore-tossico/amore-tossico-above-02.webp",
         "alt": "Masked figure holding a gilded frame",
-        "width": 1088,
-        "height": 1360
+        "width": 1536,
+        "height": 1920,
+        "anchor": "look-6"
       },
       {
-        "src": "media/portfolio/amore-03.webp",
-        "alt": "Portrait with red makeup and an open mouth",
-        "width": 1088,
-        "height": 1360
+        "src": "media/collections/amore-tossico/amore-tossico-above-03.webp",
+        "alt": "A portrait with red makeup and an open mouth",
+        "width": 1536,
+        "height": 1920
       }
     ],
-    "sequence": [
-      {
-        "src": "media/amore-tossico-10.webp",
-        "alt": "Figure in white with arms outstretched on stage",
-        "width": 1200,
-        "height": 1499
-      },
-      {
-        "src": "media/amore-tossico-06.webp",
-        "alt": "Portrait with blue eyeshadow and a white shirt with wide sleeves",
-        "width": 1200,
-        "height": 1500
-      },
-      {
-        "src": "media/amore-tossico-03.webp",
-        "alt": "Figure in blue trousers crouching at the edge of the stage",
-        "width": 1200,
-        "height": 1500
-      },
-      {
-        "src": "media/amore-tossico-04.webp",
-        "alt": "Figure in white standing on a chair between the curtains",
-        "width": 1200,
-        "height": 1499
-      },
-      {
-        "src": "media/amore-tossico-07.webp",
-        "alt": "Figure in green in front of a drum between red curtains",
-        "width": 1200,
-        "height": 1500
-      }
-    ],
+    "sequence": [],
     "ending": [
       {
-        "src": "media/amore-tossico-08.webp",
-        "alt": "Close-up of the drummer in green with an open mouth",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/amore-tossico/amore-tossico-above-04.webp",
+        "alt": "Figure in white with arms outstretched onstage",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/editorial/amore-10.webp",
-        "alt": "Black-and-white portrait of a figure raising a hand in front of their face",
-        "width": 1152,
-        "height": 1440
+        "src": "media/collections/amore-tossico/amore-tossico-above-05.webp",
+        "alt": "Figure in blue trousers crouching onstage",
+        "width": 1536,
+        "height": 1920
       },
       {
-        "src": "media/editorial/amore-11.webp",
-        "alt": "Figure in blue with one foot on a stool between the curtains",
-        "width": 1152,
-        "height": 1440
+        "src": "media/collections/amore-tossico/amore-tossico-above-06.webp",
+        "alt": "Figure in green reaching over a drum",
+        "width": 1537,
+        "height": 1920
       },
       {
-        "src": "media/amore-tossico-16.webp",
-        "alt": "Masked figure lifting a gilded frame on stage",
-        "width": 1200,
-        "height": 1499
-      },
-      {
-        "src": "media/amore-tossico-15.webp",
-        "alt": "Side view of a figure in a dark coat between the curtains",
-        "width": 1200,
-        "height": 1500
+        "src": "media/collections/amore-tossico/amore-tossico-above-07.webp",
+        "alt": "Figure in a white shirt standing behind a chair",
+        "width": 1536,
+        "height": 1920
       }
     ],
     "runway": [
       {
-        "src": "media/portfolio/runway-01.webp",
-        "alt": "View of the room during the Amore Tossico runway show",
-        "width": 1800,
-        "height": 1200
+        "src": "media/collections/amore-tossico/amore-tossico-runway-01.webp",
+        "alt": "Look 01 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-02.webp",
-        "alt": "Portrait of a look from the Amore Tossico runway show",
-        "width": 1360,
-        "height": 907
+        "src": "media/collections/amore-tossico/amore-tossico-runway-02.webp",
+        "alt": "Look 02 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-01.webp",
-        "alt": "Infimalega sign above the runway entrance",
-        "width": 960,
-        "height": 1440
+        "src": "media/collections/amore-tossico/amore-tossico-runway-03.webp",
+        "alt": "Look 03 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-02.webp",
-        "alt": "Look with black headwear and blue trousers in front of the audience",
-        "width": 1440,
-        "height": 961
+        "src": "media/collections/amore-tossico/amore-tossico-runway-04.webp",
+        "alt": "Look 04 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-03.webp",
-        "alt": "Layered look with pale draped fabric and red sleeves",
-        "width": 1440,
-        "height": 961
+        "src": "media/collections/amore-tossico/amore-tossico-runway-05.webp",
+        "alt": "Look 05 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-04.webp",
-        "alt": "Portrait with dark headwear and a white shirt beside a red curtain",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-06.webp",
+        "alt": "Look 06 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-05.webp",
-        "alt": "Look with a covered face, cropped top and two-tone trousers",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-07.webp",
+        "alt": "Look 07 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-06.webp",
-        "alt": "Mint-green outfit worn in front of the audience",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-08.webp",
+        "alt": "Look 08 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-07.webp",
-        "alt": "Figure in a black coat sitting on a sofa",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-09.webp",
+        "alt": "Look 09 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-08.webp",
-        "alt": "Figure in a photo-print shirt and open jacket among the guests",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-10.webp",
+        "alt": "Look 10 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-09.webp",
-        "alt": "Masked figure holding a sign with red lettering in front of the audience",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-11.webp",
+        "alt": "Look 11 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
       },
       {
-        "src": "media/portfolio/runway-extra-10.webp",
-        "alt": "Infimalega labels and garments arranged on a red plaid table",
-        "width": 1440,
-        "height": 960
+        "src": "media/collections/amore-tossico/amore-tossico-runway-12.webp",
+        "alt": "Look 12 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-13.webp",
+        "alt": "Look 13 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-14.webp",
+        "alt": "Look 14 on the Amore Tossico runway",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-15.webp",
+        "alt": "Portrait at the Amore Tossico runway show",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-16.webp",
+        "alt": "Seated figure at the Amore Tossico runway show",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-17.webp",
+        "alt": "Amore Tossico sign on a brick wall",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-18.webp",
+        "alt": "Figure in a blue jacket beside a textured wall",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-19.webp",
+        "alt": "Figure in a dark jacket and a light shirt",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-20.webp",
+        "alt": "Seated figure in a dark outfit",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-21.webp",
+        "alt": "Figure in a jumpsuit reclining beside stacked magazines",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-22.webp",
+        "alt": "Portrait among the runway guests",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-23.webp",
+        "alt": "Two guests at the Amore Tossico runway show",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-24.webp",
+        "alt": "Guest at the Infimalega entrance",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-25.webp",
+        "alt": "Guests posing together at the Amore Tossico runway show",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-26.webp",
+        "alt": "Garments and artwork on the display table",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-27.webp",
+        "alt": "Printed garments and accessories on display",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-28.webp",
+        "alt": "Infimalega labels and garments on a red plaid table",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-29.webp",
+        "alt": "Garments on a rack at the runway show",
+        "width": 1920,
+        "height": 1280
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-30.webp",
+        "alt": "Infimalega sign above the entrance",
+        "width": 1280,
+        "height": 1920
+      },
+      {
+        "src": "media/collections/amore-tossico/amore-tossico-runway-31.webp",
+        "alt": "Repeating Infimalega lettering on the doorway",
+        "width": 1280,
+        "height": 1920
       }
     ],
     "lookbook": [
@@ -626,6 +614,11 @@
           "media/amore-tossico-18.webp"
         ]
       }
+    ],
+    "featuredProducts": [
+      "INF-050",
+      "INF-092",
+      "INF-093"
     ]
   },
   {
@@ -644,94 +637,62 @@
     },
     "opening": [
       {
-        "src": "media/portfolio/insecto-r0003151-238.webp",
-        "alt": "Two figures in makeup against a red and white striped backdrop",
-        "width": 1200,
-        "height": 1800
+        "src": "media/collections/insecto/insecto-above-01.webp",
+        "alt": "Two figures in makeup against a red and white backdrop",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/portfolio/insecto-r0003077-164.webp",
-        "alt": "Portrait in a pale shirt and striped tie with red eye makeup",
-        "width": 1200,
-        "height": 1800
+        "src": "media/collections/insecto/insecto-above-02.webp",
+        "alt": "Three figures posing in front of red and white stripes",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/portfolio/insecto-02.webp",
-        "alt": "Face painted white, photographed upside down",
-        "width": 907,
-        "height": 1360
+        "src": "media/collections/insecto/insecto-above-03.webp",
+        "alt": "Two figures in theatrical makeup on a chequered floor",
+        "width": 1280,
+        "height": 1920
       }
     ],
     "sequence": [
       {
-        "src": "media/editorial/insecto-04.webp",
-        "alt": "Figure with a white-painted face lying on a chequered floor",
-        "width": 1600,
-        "height": 1067
+        "src": "media/collections/insecto/insecto-above-04.webp",
+        "alt": "The Insecto group on a rooftop",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/editorial/insecto-05.webp",
-        "alt": "Figure arching backwards on a chequered floor with their face upside down",
-        "width": 960,
-        "height": 1440
+        "src": "media/collections/insecto/insecto-above-05.webp",
+        "alt": "A figure in white with their face painted white",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/editorial/insecto-06.webp",
-        "alt": "Figure with a white shirt and red eye makeup against red and white stripes",
-        "width": 960,
-        "height": 1440
+        "src": "media/collections/insecto/insecto-above-06.webp",
+        "alt": "A figure seen from above beside red and white stripes",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/editorial/insecto-07.webp",
-        "alt": "Two figures tilted in front of a red-striped curtain",
-        "width": 960,
-        "height": 1440
+        "src": "media/collections/insecto/insecto-above-07.webp",
+        "alt": "Close-up of a figure in two-tone headwear",
+        "width": 1280,
+        "height": 1920
       },
       {
-        "src": "media/editorial/insecto-08.webp",
-        "alt": "Figure with white makeup and fabric at their mouth, seated on a rooftop chair",
-        "width": 960,
-        "height": 1440
+        "src": "media/collections/insecto/insecto-above-08.webp",
+        "alt": "Two figures posing on the roof",
+        "width": 1280,
+        "height": 1920
       }
     ],
-    "ending": [
-      {
-        "src": "media/editorial/insecto-09.webp",
-        "alt": "Figure with headwear and red-striped trousers, hands behind their head",
-        "width": 960,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/insecto-10.webp",
-        "alt": "Figure in striped shorts raising a long white sleeve",
-        "width": 960,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/insecto-11.webp",
-        "alt": "The Insecto group in a line on a rooftop in front of a pink façade",
-        "width": 1600,
-        "height": 1067
-      },
-      {
-        "src": "media/editorial/insecto-12.webp",
-        "alt": "Two figures in makeup posing on a rooftop, one crouching in the foreground",
-        "width": 960,
-        "height": 1440
-      },
-      {
-        "src": "media/editorial/insecto-13.webp",
-        "alt": "Close-up of a figure in two-tone headwear with a hand to their face",
-        "width": 960,
-        "height": 1440
-      }
-    ],
+    "ending": [],
     "lookbook": [
       {
         "description": "Light blue shirt and tie",
         "photos": [
           "media/insecto-07.webp",
-          "media/insecto-08.webp",
           "media/insecto-09.webp"
         ]
       },
@@ -739,7 +700,6 @@
         "description": "Polka-dot shirt and white makeup",
         "photos": [
           "media/insecto-01.webp",
-          "media/insecto-03.webp",
           "media/insecto-02.webp"
         ]
       },
@@ -747,7 +707,6 @@
         "description": "Two-tone headwear and striped trousers",
         "photos": [
           "media/insecto-04.webp",
-          "media/insecto-06.webp",
           "media/insecto-05.webp"
         ]
       },
@@ -755,10 +714,13 @@
         "description": "Long-sleeved tunic and striped shorts",
         "photos": [
           "media/insecto-10.webp",
-          "media/insecto-12.webp",
           "media/insecto-11.webp"
         ]
       }
+    ],
+    "featuredProducts": [
+      "INF-140",
+      "INF-139"
     ]
   }
 ]
