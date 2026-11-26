@@ -6,6 +6,7 @@ import json
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "docs"
+NOT_FOUND_BASE = "/infimalega-build-11/"
 CATALOG = json.loads((ROOT / "catalog.json").read_text())
 EDITORIAL = json.loads((ROOT / "editorial.json").read_text())
 PRODUCTS = CATALOG["products"]
@@ -14,6 +15,8 @@ CUTOUT_MANIFEST = ROOT / "shop_cutouts.json"
 CUTOUTS = json.loads(CUTOUT_MANIFEST.read_text()) if CUTOUT_MANIFEST.is_file() else {}
 INSTAGRAM = "https://www.instagram.com/infimalega/"
 EMAIL = "mailto:infimalega@gmail.com"
+FLAG_IMAGE = "media/portfolio/bandiera-infimalega.webp"
+FLAG_ALT = "Red and blue Infimalega flag tied to a frame made of branches"
 SHOP_STYLES = ("portfolio.css", "shop-archive.css?v=uniform-previews")
 ABOUT_STYLES = ("portfolio.css?v=mobile-balance", "about.css?v=green-terminal")
 EDITORIAL_STYLES = ("portfolio.css?v=plain", "editorial.css?v=collection-pieces")
@@ -575,6 +578,58 @@ document("blog.html", "Blog", "blog-document", f"""
 {inner_header()}
 <main class="blog-page" aria-labelledby="blog-title">
   <h1 id="blog-title">Blog</h1>
-  <img class="blog-flag" src="media/portfolio/bandiera-infimalega.webp" width="1085" height="1715"
-    alt="Red and blue Infimalega flag tied to a frame made of branches" draggable="false" decoding="async">
+  <img class="blog-flag" src="{FLAG_IMAGE}" width="1085" height="1715"
+    alt="{FLAG_ALT}" draggable="false" decoding="async">
 </main>""", styles=("portfolio.css", "blog.css"), favicon="media/portfolio/croce.png", theme_color="#0d0a0f")
+
+(OUTPUT / "404.html").write_text(f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0d0a0f">
+<title>404 — Not found · Infimalega</title>
+<link rel="stylesheet" href="{NOT_FOUND_BASE}portfolio.css">
+<style>
+  body {{
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 1.5rem;
+  }}
+  main {{
+    display: grid;
+    justify-items: center;
+    gap: clamp(.85rem, 2.5vh, 1.6rem);
+    text-align: center;
+  }}
+  h1 {{
+    font-size: clamp(1.45rem, 4vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: -.035em;
+  }}
+  img {{
+    width: min(62vw, 19rem);
+    max-height: 56svh;
+    object-fit: contain;
+  }}
+  a {{
+    display: grid;
+    place-items: center;
+    min-height: 2.75rem;
+    text-decoration: underline;
+    text-underline-offset: .22em;
+  }}
+</style>
+</head>
+<body>
+<main>
+  <h1>404 — Not found</h1>
+  <img src="{NOT_FOUND_BASE}{FLAG_IMAGE}" width="1085" height="1715" alt="{FLAG_ALT}">
+  <a href="{NOT_FOUND_BASE}">Back to home</a>
+</main>
+</body>
+</html>
+""", encoding="utf-8")
