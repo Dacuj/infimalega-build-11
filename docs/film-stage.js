@@ -20,6 +20,18 @@
     { href: "ammassimiliano.html", folder: massimiliano, image: "rubina-10.webp", title: "A Massimiliano, portrait of Rubina", ratio: .8, size: .11, x: -0.41, y: 0.67 },
   ];
 
+  if (stage.dataset.adminFrames) {
+    const previews = JSON.parse(stage.dataset.adminFrames);
+    for (const [index, preview] of previews.entries()) {
+      const current = frames.findIndex(frame => "/" + frame.href.replace(/^\//, "") === preview.href && !frame.film);
+      if (current >= 0) {
+        frames[current] = { ...frames[current], ...preview, folder: "" };
+      } else {
+        frames.push({ ...preview, folder: "", size: .13, x: (index % 4) * .28 - .43, y: .18 + Math.floor(index / 4) * .23 });
+      }
+    }
+  }
+
   const thermal = document.getElementById("thermal-film");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const fineHover = matchMedia("(hover: hover) and (pointer: fine)");

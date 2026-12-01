@@ -20,11 +20,23 @@ body.contact {
   padding: 1rem max(1rem, env(safe-area-inset-right)) max(4.25rem, env(safe-area-inset-bottom) + 3rem) max(1rem, env(safe-area-inset-left));
   text-align: left;
 }
-.contact address.terminal-directory {
+.contact-directory {
   width: min(32ch, 100%);
   color: inherit;
   font: 400 clamp(.8125rem, 1.15vw, 1rem)/1.4 "IBM Plex Mono", "Courier New", monospace;
   font-variant-ligatures: none;
+}
+.contact-policies {
+  display: flex;
+  gap: 1.1rem;
+  margin-block-start: .65rem;
+}
+.contact-policies a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 .terminal-line {
   display: flex;

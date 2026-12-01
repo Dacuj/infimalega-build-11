@@ -1,11 +1,14 @@
 """Generate the editorial pages and the static Infimalega catalogue."""
 
 from html import escape
+from os import environ
 from pathlib import Path
 import json
 
+from policy_pages import policy_pages
+
 ROOT = Path(__file__).resolve().parent
-OUTPUT = ROOT / "docs"
+OUTPUT = ROOT / environ.get("INFIMALEGA_OUTPUT", "docs")
 NOT_FOUND_BASE = "/infimalega-build-11/"
 CATALOG = json.loads((ROOT / "catalog.json").read_text())
 EDITORIAL = json.loads((ROOT / "editorial.json").read_text())
@@ -14,7 +17,10 @@ PRODUCTS_BY_ID = {record["id"]: record for record in PRODUCTS}
 CUTOUT_MANIFEST = ROOT / "shop_cutouts.json"
 CUTOUTS = json.loads(CUTOUT_MANIFEST.read_text()) if CUTOUT_MANIFEST.is_file() else {}
 INSTAGRAM = "https://www.instagram.com/infimalega/"
-EMAIL = "mailto:infimalega@gmail.com"
+EMAIL_ADDRESS = "infimalega@gmail.com"
+EMAIL = f"mailto:{EMAIL_ADDRESS}"
+SITE_OPERATOR = "Luca Arzillo"
+SITE_LOCATION = "Mariglianella, Italy"
 FLAG_IMAGE = "media/portfolio/bandiera-infimalega.webp"
 FLAG_ALT = "Red and blue Infimalega flag tied to a frame made of branches"
 SHOP_STYLES = ("portfolio.css", "shop-archive.css?v=uniform-previews")
@@ -52,13 +58,13 @@ def inner_header(current=None):
 </header>"""
 
 
-def document(name, title, class_name, content, *, styles=("site.css",), script=None, defer_script=True, favicon=None, theme_color="#000000"):
+def document(name, title, class_name, content, *, styles=("site.css",), script=None, defer_script=True, favicon=None, theme_color="#000000", lang="en"):
     page_title = "Infimalega" if title == "Infimalega" else title + " · Infimalega"
     icon = f'<link rel="icon" type="image/png" href="{favicon}">\n' if favicon else ""
     css = "\n".join(f'<link rel="stylesheet" href="{source}">' for source in (*styles, "display-type.css?v=tt-ricks", "inner-nav.css?v=lowercase"))
     js = f'<script src="{script}"{" defer" if defer_script else ""}></script>' if script else ""
     (OUTPUT / name).write_text(f"""<!doctype html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -563,16 +569,26 @@ document("contatti.html", "Contact", "contact", f"""
 <main class="terminal-screen" aria-labelledby="contact-title">
   <h1 class="visually-hidden" id="contact-title">Contact</h1>
   <span class="terminal-boot" aria-hidden="true"></span>
-  <address class="terminal-directory" aria-label="Infimalega contact details">
-    <a class="terminal-line" href="{INSTAGRAM}" rel="external" aria-label="Instagram, @infimalega">
-      <span class="terminal-output"><span class="terminal-text"><span class="terminal-key">instagram  </span><span class="terminal-value">@infimalega</span></span></span>
-    </a>
-    <a class="terminal-line" href="{EMAIL}" aria-label="Email, infimalega@gmail.com">
-      <span class="terminal-output"><span class="terminal-text"><span class="terminal-key">email      </span><span class="terminal-value">infimalega@gmail.com</span></span></span>
-    </a>
-  </address>
-</main>""", styles=("site.css", "terminal-pulse.css", "contact.css?v=terminal-9"), script="contact.js?v=terminal-7",
+  <div class="contact-directory">
+    <address class="terminal-directory" aria-label="Infimalega contact details">
+      <a class="terminal-line" href="{INSTAGRAM}" rel="external" aria-label="Instagram, @infimalega">
+        <span class="terminal-output"><span class="terminal-text"><span class="terminal-key">instagram  </span><span class="terminal-value">@infimalega</span></span></span>
+      </a>
+      <a class="terminal-line" href="{EMAIL}" aria-label="Email, {EMAIL_ADDRESS}">
+        <span class="terminal-output"><span class="terminal-text"><span class="terminal-key">email      </span><span class="terminal-value">{EMAIL_ADDRESS}</span></span></span>
+      </a>
+    </address>
+    <nav class="contact-policies" aria-label="Site policies">
+      <a href="privacy.html">privacy</a>
+      <a href="legal.html">legal</a>
+    </nav>
+  </div>
+</main>""", styles=("site.css", "terminal-pulse.css", "contact.css?v=policies"), script="contact.js?v=terminal-7",
          defer_script=False, favicon="media/portfolio/croce.png")
+
+for filename, title, language, content in policy_pages(SITE_OPERATOR, SITE_LOCATION, EMAIL_ADDRESS, inner_header()):
+    document(filename, title, "policy-page", content, styles=("portfolio.css", "policy.css"),
+             favicon="media/portfolio/croce.png", lang=language)
 
 document("blog.html", "Blog", "blog-document", f"""
 {inner_header()}
