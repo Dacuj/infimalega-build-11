@@ -10,7 +10,6 @@ GMAIL_PRIVACY = "https://policies.google.com/privacy"
 GOOGLE_TRANSFERS = "https://policies.google.com/privacy/frameworks"
 META_PRIVACY = "https://www.facebook.com/privacy/policy/"
 GARANTE_COMPLAINT = "https://www.garanteprivacy.it/diritti/come-agire-per-tutelare-i-tuoi-dati-personali/reclamo"
-ADMIN_URL = "https://infimalega-quaderno.dacuj.chatgpt.site"
 
 
 def policy_pages(operator, location, email, navigation):
@@ -21,21 +20,21 @@ def policy_pages(operator, location, email, navigation):
     contact = f'<a href="mailto:{address}">{address}</a>'
     hosting_en = {
         "local": "This preview runs on the machine that starts it.",
-        "github": f'GitHub Pages serves this copy and retains visitor IP addresses for security. See <a href="{GITHUB_PRIVACY}">GitHub’s hosting notice</a>.',
+        "github": f'GitHub Pages hosts the website and retains visitor IP addresses for security. ChatGPT Sites provides updated content and media and processes the data needed to deliver and secure that service. See the <a href="{GITHUB_PRIVACY}">GitHub hosting notice</a> and <a href="{SITES_PRIVACY}">ChatGPT Sites privacy terms</a>.',
         "sites": f'OpenAI hosts this copy on ChatGPT Sites and processes the data it needs to deliver, maintain and secure the site. Its sign-in service controls access to the site. International processing by OpenAI is covered by the <a href="{SITES_DPA}">ChatGPT Sites Data Processing Addendum</a>, which sets out the applicable safeguards. See the <a href="{SITES_PRIVACY}">ChatGPT Sites privacy terms</a>.',
     }[host]
     hosting_it = {
         "local": "L’anteprima è servita dal computer su cui viene avviata.",
-        "github": f'Questa copia è ospitata su GitHub Pages, che conserva gli indirizzi IP dei visitatori per ragioni di sicurezza. Consulta <a href="{GITHUB_PRIVACY}">l’informativa di GitHub Pages</a>.',
+        "github": f'Il sito è ospitato su GitHub Pages, che conserva gli indirizzi IP dei visitatori per ragioni di sicurezza. ChatGPT Sites fornisce i contenuti e i media aggiornati e tratta i dati necessari per erogare e proteggere il servizio. Consulta <a href="{GITHUB_PRIVACY}">l’informativa di GitHub Pages</a> e le <a href="{SITES_PRIVACY}">condizioni privacy di ChatGPT Sites</a>.',
         "sites": f'OpenAI ospita questa copia su ChatGPT Sites e tratta i dati necessari per erogare, mantenere e proteggere il sito. Il suo servizio di autenticazione gestisce l’accesso. I trattamenti internazionali di OpenAI sono disciplinati dal <a href="{SITES_DPA}">Data Processing Addendum di ChatGPT Sites</a>, che descrive le garanzie applicabili. Consulta le <a href="{SITES_PRIVACY}">condizioni privacy di ChatGPT Sites</a>.',
     }[host]
     admin_en = (
-        f'The admin link opens ChatGPT Sites. See its <a href="{ADMIN_URL}/privacy.html#admin-access">notice for admin access</a>.'
+        "The dashboard is reserved for authorised editors. After sign-in the dashboard keeps a session token in memory until the page closes or an editor signs out. The session expires after eight hours. We use password verification and count failed attempts to protect access. Expired sessions and old attempt counters are cleared during subsequent sign-in activity. The legal basis is our legitimate interest in securing the dashboard."
         if host == "github" else
         "The dashboard is reserved for authorised editors. A technical session cookie keeps the editor signed in to the admin API. It expires after eight hours and is removed on sign-out. The app stores a password verification value and counts failed attempts to protect access. Expired session records and old attempt counters are cleared during subsequent sign-in activity. The legal basis is our legitimate interest in securing the dashboard."
     )
     admin_it = (
-        f'Il link di amministrazione si apre su ChatGPT Sites. Consulta <a href="{ADMIN_URL}/privacy-it.html#admin-access">l’informativa sull’accesso amministrativo</a>.'
+        "La dashboard è riservata alle persone autorizzate. Dopo l’accesso la pagina conserva in memoria un token di sessione fino alla chiusura o all’uscita. La sessione scade dopo otto ore. Per proteggere l’accesso verifichiamo la password e contiamo i tentativi falliti. Le sessioni scadute e i contatori obsoleti vengono rimossi durante gli accessi successivi. La base giuridica è il legittimo interesse a proteggere la dashboard."
         if host == "github" else
         "La dashboard è riservata alle persone autorizzate. Un cookie tecnico di sessione mantiene l’accesso all’API amministrativa. Scade dopo otto ore e viene rimosso all’uscita. L’app conserva un valore di verifica della password e conta i tentativi falliti per proteggere l’accesso. I dati delle sessioni scadute e i contatori obsoleti vengono rimossi durante gli accessi successivi. La base giuridica è il legittimo interesse a proteggere la dashboard."
     )

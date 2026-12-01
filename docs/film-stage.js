@@ -279,7 +279,7 @@
 
   function addTile(frame) {
     const link = document.createElement("a");
-    link.href = frame.href;
+    link.href = frame.destination ?? frame.href;
     link.className = "stage-tile";
     link.draggable = false;
     link.tabIndex = -1;

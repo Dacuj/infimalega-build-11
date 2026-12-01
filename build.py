@@ -4,6 +4,7 @@ from html import escape
 from os import environ
 from pathlib import Path
 import json
+import re
 
 from policy_pages import policy_pages
 
@@ -411,6 +412,34 @@ for part, (name, paragraph, destination) in enumerate(
 </html>
 """, encoding="utf-8")
 
+def enable_live_pages():
+    static_pages = sorted(path.stem for path in OUTPUT.glob("*.html") if path.stem != "view")
+    (OUTPUT / "pages-paths.js").write_text(
+        "export const staticPages = new Set(" + json.dumps(static_pages) + ");\n",
+        encoding="utf-8",
+    )
+    live_slugs = {"index", "shop", "archivio", "serie", "404", "view"}
+    live_slugs.update(entry["id"] for entry in EDITORIAL)
+    live_slugs.update(record["id"].lower() for record in PRODUCTS)
+    (OUTPUT / "view.html").write_text((OUTPUT / "404.html").read_text(), encoding="utf-8")
+    loader = '<script type="module" src="live-content.js?v=1" data-live-page></script>'
+    for slug in sorted(live_slugs):
+        path = OUTPUT / f"{slug}.html"
+        html = path.read_text(encoding="utf-8")
+        html = re.sub(r'<script type="module"[^\n]* data-live-page[^\n]*</script>\n', '', html)
+        if slug in {"404", "view"}:
+            page_loader = loader.replace('src="','src="' + NOT_FOUND_BASE)
+            page_loader = page_loader.replace('data-live-page>', 'data-live-page data-live-shell>')
+        else:
+            page_loader = loader
+            html = re.sub(
+                r'<script (src="(?:home|film-stage|portfolio|logo-3d|media-guard)\.js[^"]*") defer>',
+                r'<script type="application/infimalega-script" \1>',
+                html,
+            )
+        path.write_text(html.replace("</head>", page_loader + "\n</head>", 1), encoding="utf-8")
+
+
 document("da-vicino.html", "Close Up", "close-page", """
 <a class="site-mark" href="index.html#film" aria-label="Infimalega, back to the homepage">
   <img draggable="false" src="media/portfolio/croce.png" alt="" width="280" height="279">
@@ -649,3 +678,6 @@ document("blog.html", "Blog", "blog-document", f"""
 </body>
 </html>
 """, encoding="utf-8")
+
+
+enable_live_pages()
