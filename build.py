@@ -607,12 +607,8 @@ document("contatti.html", "Contact", "contact", f"""
         <span class="terminal-output"><span class="terminal-text"><span class="terminal-key">email      </span><span class="terminal-value">{EMAIL_ADDRESS}</span></span></span>
       </a>
     </address>
-    <nav class="contact-policies" aria-label="Site policies">
-      <a href="privacy.html">privacy</a>
-      <a href="legal.html">legal</a>
-    </nav>
   </div>
-</main>""", styles=("site.css", "terminal-pulse.css", "contact.css?v=policies"), script="contact.js?v=terminal-7",
+</main>""", styles=("site.css", "terminal-pulse.css", "contact.css?v=terminal"), script="contact.js?v=terminal-7",
          defer_script=False, favicon="media/portfolio/croce.png")
 
 for filename, title, language, content in policy_pages(SITE_OPERATOR, SITE_LOCATION, EMAIL_ADDRESS, inner_header()):
