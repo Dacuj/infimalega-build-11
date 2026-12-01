@@ -42,6 +42,8 @@ async function updatePage() {
   if (response.status !== 200 || !response.headers.get('Content-Type')?.startsWith('text/plain')) return;
   const source = new DOMParser().parseFromString(await response.text(),'text/html');
   if (!source.querySelector('main') || !source.title) return;
+  // DOMParser parses noscript contents as markup. Keep those fallbacks out of the scripted page.
+  source.querySelectorAll('noscript').forEach(element=>element.remove());
   updateURLs(source.body);
   document.title = source.title;
   const desc = source.querySelector('meta[name=description]');

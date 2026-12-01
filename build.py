@@ -422,7 +422,7 @@ def enable_live_pages():
     live_slugs.update(entry["id"] for entry in EDITORIAL)
     live_slugs.update(record["id"].lower() for record in PRODUCTS)
     (OUTPUT / "view.html").write_text((OUTPUT / "404.html").read_text(), encoding="utf-8")
-    loader = '<script type="module" src="live-content.js?v=1" data-live-page></script>'
+    loader = '<script type="module" src="live-content.js?v=2" data-live-page></script>'
     for slug in sorted(live_slugs):
         path = OUTPUT / f"{slug}.html"
         html = path.read_text(encoding="utf-8")
