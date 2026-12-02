@@ -7,6 +7,16 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Films, collections, archive and contact details for Infimalega, an independent fashion project founded in Naples.">
   <title>Infimalega</title>
+  <script>
+    const openingRoute = location.hash;
+    if (openingRoute === '#menu' || openingRoute === '#collezioni') {
+      document.documentElement.dataset.homeMenu = openingRoute === '#menu' ? 'main' : 'collections';
+    } else if (['', '#film'].includes(openingRoute) &&
+        performance.getEntriesByType?.('navigation')[0]?.type !== 'back_forward' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('home-mark-entry');
+    }
+  </script>
   <link rel="icon" href="media/portfolio/croce.png" type="image/png">
   <link rel="preload" as="font" type="font/woff2" href="type/tt-ricks-medium.woff2" crossorigin>
   <link rel="preload" as="image" href="media/portfolio/proiettore-aura-radiale.jpg" fetchpriority="high">
@@ -14,19 +24,12 @@
   <link rel="preload" as="image" href="media/portfolio/croce.png">
   <link rel="stylesheet" href="display-type.css?v=tt-ricks">
   <link rel="stylesheet" href="terminal-pulse.css">
-  <link rel="stylesheet" href="home.css?v=policies">
+  <link rel="stylesheet" href="home.css?v=menu-entry">
   <link rel="stylesheet" href="film-stage.css?v=cool-negative">
   <link rel="stylesheet" href="inner-nav.css?v=lowercase">
   <script src="inner-nav.js?v=page-wipe"></script>
-  <script>
-    if (['', '#film'].includes(location.hash) &&
-        performance.getEntriesByType?.('navigation')[0]?.type !== 'back_forward' &&
-        !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('home-mark-entry');
-    }
-  </script>
   <script type="application/infimalega-script" src="film-stage.js?v=dacuj-live"></script>
-  <script type="application/infimalega-script" src="home.js?v=terminal-entry-8"></script>
+  <script type="application/infimalega-script" src="home.js?v=menu-entry"></script>
 <script type="module" src="live-content.js?v=2" data-live-page></script>
 </head>
 <body>

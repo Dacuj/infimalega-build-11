@@ -193,6 +193,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   z-index: 3;
 }
 .menu-screen { z-index: 4; }
+/* Paint the linked menu before the live collection list finishes loading. */
+[data-home-menu] #film { visibility: hidden; }
+[data-home-menu] #menu[hidden] { display: block !important; }
+[data-home-menu="collections"] #collezioni[hidden] { display: flex !important; }
 .menu-mark {
   position: absolute;
   top: max(var(--edge), env(safe-area-inset-top));
@@ -234,7 +238,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   min-height: 44px;
 }
 .menu-policies a:hover { text-decoration: underline; }
-.menu-screen.is-collections .menu-policies { visibility: hidden; }
+:is(.menu-screen.is-collections, [data-home-menu="collections"] .menu-screen) .menu-policies { visibility: hidden; }
 .menu-label {
   display: inline-block;
   vertical-align: top;
@@ -267,7 +271,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 @keyframes menu-reveal { from { transform: translateY(103%); } }
 .index-item .menu-label { transition: transform .55s var(--ease), opacity .5s, color .35s; }
-.menu-screen.is-collections .index-item .menu-label { transform: translateY(105%); opacity: 0; }
+:is(.menu-screen.is-collections, [data-home-menu="collections"] .menu-screen) .index-item .menu-label {
+  transform: translateY(105%);
+  opacity: 0;
+}
 .collection-names {
   position: absolute;
   inset: calc(max(var(--edge), env(safe-area-inset-top)) + var(--menu-mark-size) + 12px) 0

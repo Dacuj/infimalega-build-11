@@ -1,4 +1,5 @@
 (() => {
+  const root = document.documentElement;
   const film = document.getElementById('film');
   const menu = document.getElementById('menu');
   const names = document.getElementById('collezioni');
@@ -13,7 +14,7 @@
   const animations = new Map();
 
   function clearEntry() {
-    document.documentElement.classList.remove('home-mark-entry');
+    root.classList.remove('home-mark-entry');
   }
   film.addEventListener('animationend', event => {
     if (event.animationName === 'entry-pullback') clearEntry();
@@ -129,6 +130,7 @@
     const previous = current;
     current = next;
     const wasMenu = previous === 'menu' || previous === 'collezioni';
+    const menuAlreadyVisible = root.hasAttribute('data-home-menu');
 
     film.inert = isMenu;
     menu.inert = !isMenu;
@@ -140,7 +142,8 @@
       menu.hidden = false;
       setCollections(next === 'collezioni', wasMenu);
       if (!wasMenu) {
-        enterMenu(sourceAlreadyCovered());
+        const sourceCovered = sourceAlreadyCovered();
+        if (!menuAlreadyVisible) enterMenu(sourceCovered);
       } else {
         menu.classList.remove('arriving', 'after-veil');
       }
@@ -153,6 +156,7 @@
       finishAnimation(menu);
       menu.hidden = true;
     }
+    root.removeAttribute('data-home-menu');
     if (!isMenu && previous) focusOn(filmMenu);
   }
 
